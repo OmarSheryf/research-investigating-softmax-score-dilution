@@ -22,7 +22,7 @@ def run(seed, root):
     verify()
     train.OUT = root
     train.POPULATION = 141000000
-    train.LENGTHS = [8, 16]
+    train.LENGTHS = [8, 16]  # Acquisition only. Transfer runs separately below.
     transfer.OUT = out
     transfer.CHECKPOINTS = root
     transfer.POPULATION = POPULATION

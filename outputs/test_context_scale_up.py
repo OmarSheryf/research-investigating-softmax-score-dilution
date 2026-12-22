@@ -48,8 +48,9 @@ def run(seed):
         result = dict(seed=seed, cap=length, tokens=end_tokens, updates=end_step, test=cells)
         atomic_json(directory / f'cap{length}.json', result)
         runs.append(result)
-        scores = {m: mean_score(result, 128, m) for m in METRICS}
-        print(f'{seed} cap {length} at 128 records {json.dumps(scores)}', flush=True)
+        longest = max(LENGTHS)
+        scores = {m: mean_score(result, longest, m) for m in METRICS}
+        print(f'{seed} cap {length} at {longest} records {json.dumps(scores)}', flush=True)
     return runs
 
 
