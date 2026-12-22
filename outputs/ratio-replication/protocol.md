@@ -1,0 +1,7 @@
+# Fresh training seed replication
+
+The primary endpoint is the mean paired change in composition accuracy at 128 records after training through 32, ratio minus fixed half. Count all ten seeds equally, including failures. Report the two-sided 95% paired t interval (9 degrees of freedom) and number of positive differences. Call the directional gain replicated if the lower bound exceeds zero. The interval conditions on the shared test examples.
+
+Use seeds 336, 347, 358, 369, 380, 391, 402, 413, 424 and 435 with the published context scale-up schedule. From each shared 832,000-token prefix train paired 32 and 64 branches through 1,112,864 tokens. No retries for poor accuracy. Acquisition requires ordinary first-read and composition accuracy each at least 95% at both 8 and 16 records, using population 141000000 and 1,280 examples per length. Separately describe acquired models within each cap.
+
+Reuse the ratio transfer design with fresh population 131000000. At each of 32, 48, 64, 80, 96 and 128 records share 25 region pairs × 2 replicates × 16 examples across seeds, caps and policies. Preserve distances through 16 tokens. Multiply excess distance by 1, 0.5 or min(1, (2 × cap − 14)/(2 × records − 14)). Within cap, ratio reuses ordinary predictions by definition. Secondary outcomes include composition across lengths, early retrieval for each query and both reads correct. No tuning or multiplicity correction.
