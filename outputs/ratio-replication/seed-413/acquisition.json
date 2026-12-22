@@ -1,0 +1,25 @@
+{
+  "seed": 413,
+  "python": "3.11.18",
+  "torch": "2.13.0+cpu",
+  "acquisition": {
+    "32": {
+      "scores": {
+        "8-single": 1.0,
+        "8-two": 0.99765625,
+        "16-single": 1.0,
+        "16-two": 0.99921875
+      },
+      "passed": true
+    },
+    "64": {
+      "scores": {
+        "8-single": 1.0,
+        "8-two": 0.99921875,
+        "16-single": 1.0,
+        "16-two": 0.99921875
+      },
+      "passed": true
+    }
+  }
+}
