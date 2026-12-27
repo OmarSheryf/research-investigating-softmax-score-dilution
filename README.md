@@ -19,6 +19,10 @@ A reproducible study of long-context retrieval and composition in synthetic atte
 
 The results describe these synthetic tasks and checkpoints. The experiments report paired seed variation, training and test budgets, and where interventions change multiple aspects of the computation.
 
+## Dependent retrieval
+
+[Two-pass lookup](outputs/two-hop/report.md) uses the first prediction as the next key via an external router. At 128 records, both hops were correct in 97.1% of cases with ratio scaling, 58.7% with fixed half-scaling and 25.0% with ordinary RoPE.
+
 ## Reproduce and explore
 
 The recorded training environment used Python 3.11.9 and PyTorch 2.13.0+cpu. Run scripts from the repository root. The later evaluations read the preceding experiment results and saved checkpoints under `outputs/`. A fresh training run writes to the corresponding output directory, so use a separate checkout to preserve the published results.
