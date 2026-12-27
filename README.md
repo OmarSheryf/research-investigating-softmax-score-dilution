@@ -27,6 +27,8 @@ The results describe these synthetic tasks and checkpoints. The experiments repo
 
 [Query transplantation and positional scoring](outputs/causal-pivot/report.md) separate query content from the rotation used to score keys. On the first lookup at 128 records, compressed query vectors changed accuracy from 48.85% to 49.04%. Changing positional scoring only at the read position reached 80.05%. Full compression reached 98.29%.
 
+[Key formation and evidence ranking](outputs/key-ranking/report.md) replicated the interaction on fresh examples (+3.55 percentage points). With compressed read scoring and ordinary values, swapping in compressed prefix keys raised first-read accuracy from 80.60% to 98.31%.
+
 ## Reproduce and explore
 
 The recorded training environment used Python 3.11.9 and PyTorch 2.13.0+cpu. Run scripts from the repository root. The later evaluations read the preceding experiment results and saved checkpoints under `outputs/`. A fresh training run writes to the corresponding output directory, so use a separate checkout to preserve the published results.
