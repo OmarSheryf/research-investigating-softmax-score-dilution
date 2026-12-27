@@ -23,6 +23,10 @@ The results describe these synthetic tasks and checkpoints. The experiments repo
 
 [Two-pass lookup](outputs/two-hop/report.md) uses the first prediction as the next key via an external router. At 128 records, both hops were correct in 97.1% of cases with ratio scaling, 58.7% with fixed half-scaling and 25.0% with ordinary RoPE.
 
+## Causal interventions
+
+[Query transplantation and positional scoring](outputs/causal-pivot/report.md) separate query content from the rotation used to score keys. On the first lookup at 128 records, compressed query vectors changed accuracy from 48.85% to 49.04%. Changing positional scoring only at the read position reached 80.05%. Full compression reached 98.29%.
+
 ## Reproduce and explore
 
 The recorded training environment used Python 3.11.9 and PyTorch 2.13.0+cpu. Run scripts from the repository root. The later evaluations read the preceding experiment results and saved checkpoints under `outputs/`. A fresh training run writes to the corresponding output directory, so use a separate checkout to preserve the published results.
